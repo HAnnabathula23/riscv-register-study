@@ -1,7 +1,7 @@
 
 # What Happens When You Cut a CPU's Registers in Half?
 
-I compared two versions of the same RISC-V CPU: one with 32 registers and another with 16. The goal was to investigate how reducing the register count affects hardware size and program performance.
+I compared two versions of the same RISC-V CPU: one with 32 registers and another with 16. 
 
 ## Results
 
