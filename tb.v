@@ -23,6 +23,7 @@ module tb;
   reg [1023:0] hexfile;
   integer i;
   integer cycles = 0;
+  integer loads = 0, stores = 0;     // trips to memory for data
 
   initial begin
     for (i = 0; i < 65536; i = i + 1) mem[i] = 0;
@@ -53,9 +54,12 @@ module tb;
         mem_ready <= 1;
         mem_rdata <= {mem[a+3], mem[a+2], mem[a+1], mem[a]};
         if (mem_addr == 32'h10000000 && mem_wstrb != 0) begin
-          $display("cycles=%0d answer=%h", cycles, mem_wdata);
+          $display("cycles=%0d loads=%0d stores=%0d answer=%h",
+                   cycles, loads, stores, mem_wdata);
           $finish(0);
         end else if (mem_addr < 32'h00010000) begin
+          if (!mem_instr && mem_wstrb == 0) loads  <= loads + 1;
+          if (!mem_instr && mem_wstrb != 0) stores <= stores + 1;
           if (mem_wstrb[0]) mem[a]   <= mem_wdata[7:0];
           if (mem_wstrb[1]) mem[a+1] <= mem_wdata[15:8];
           if (mem_wstrb[2]) mem[a+2] <= mem_wdata[23:16];

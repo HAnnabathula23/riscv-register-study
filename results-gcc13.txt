@@ -1,0 +1,31 @@
+# GCC 13.2.0, -O2
+fib-rv32i  cycles=1150 loads=10 stores=0 answer=06197ecb
+fib-rv32e  cycles=1150 loads=10 stores=0 answer=06197ecb
+crc32-rv32i  cycles=2600 loads=9 stores=0 answer=cbf43926
+crc32-rv32e  cycles=2600 loads=9 stores=0 answer=cbf43926
+sort-rv32i  cycles=7907 loads=402 stores=180 answer=00000001
+sort-rv32e  cycles=7907 loads=402 stores=180 answer=00000001
+xtea-rv32i  cycles=4161 loads=68 stores=4 answer=3b1cdf65
+xtea-rv32e  cycles=4161 loads=68 stores=4 answer=3b1cdf65
+average-rv32i  cycles=12561 loads=132 stores=131 answer=ab91707e
+average-rv32e  cycles=13052 loads=198 stores=134 answer=ab91707e
+sha256-rv32i  cycles=27843 loads=208 stores=72 answer=49924a5b
+sha256-rv32e  cycles=37056 loads=1270 stores=645 answer=49924a5b
+chacha-rv32i  cycles=9607 loads=22 stores=6 answer=9fe57b10
+chacha-rv32e  cycles=16848 loads=558 stores=453 answer=9fe57b10
+
+# GCC 13.2.0, -O2 -fno-schedule-insns
+fib-rv32i  cycles=1150 loads=10 stores=0 answer=06197ecb
+fib-rv32e  cycles=1150 loads=10 stores=0 answer=06197ecb
+crc32-rv32i  cycles=2600 loads=9 stores=0 answer=cbf43926
+crc32-rv32e  cycles=2600 loads=9 stores=0 answer=cbf43926
+sort-rv32i  cycles=7907 loads=402 stores=180 answer=00000001
+sort-rv32e  cycles=7907 loads=402 stores=180 answer=00000001
+xtea-rv32i  cycles=4161 loads=68 stores=4 answer=3b1cdf65
+xtea-rv32e  cycles=4161 loads=68 stores=4 answer=3b1cdf65
+average-rv32i  cycles=12561 loads=132 stores=131 answer=ab91707e
+average-rv32e  cycles=13052 loads=198 stores=134 answer=ab91707e
+sha256-rv32i  cycles=27745 loads=201 stores=65 answer=49924a5b
+sha256-rv32e  cycles=28647 loads=437 stores=195 answer=49924a5b
+chacha-rv32i  cycles=9565 loads=19 stores=3 answer=9fe57b10
+chacha-rv32e  cycles=11484 loads=155 stores=140 answer=9fe57b10
