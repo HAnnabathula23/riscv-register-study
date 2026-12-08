@@ -1,44 +1,55 @@
-# What happens when you cut a CPU's registers in half?
 
-I compared a RISC-V with 32 register to the same CPU with 16 registers.
+cat > README.md <<'EOF'
+# What Happens When You Cut a CPU's Registers in Half?
 
-##Results so far
+I compared two versions of the same RISC-V CPU: one with 32 registers and another with 16. The goal was to investigate how reducing the register count affects hardware size and program performance.
 
-| Program | 32 registers | 16 registers | Extra cycles |
-|---|---|---|---|
-riscv-speed
-cd ~/riscv-speed
-cat > README.md << 'EOF'
-# What happens when you cut a CPU's registers in half?
+## Results
 
-I compared a RISC-V with 32 register to the same CPU with 16 registers.
+| Benchmark | 32 Registers | 16 Registers | Performance Change |
+|---|---:|---:|---:|
+| Sort | 7,903 cycles | 7,903 cycles | 0% |
+| ChaCha20 Mixing | 9,607 cycles | 12,096 cycles | +25.9% |
 
-##Results so far
+## Hardware Comparison
 
-| Program | 32 registers | 16 registers | Extra cycles |
-|---|---|---|---|
+The 16-register CPU used **27% fewer hardware cells** compared to the original design.
 
-cd ~/riscv-speed
-cat > README.md << 'EOF'
-# What happens when you cut a CPU's registers in half?
+| Configuration | Hardware Cells |
+|---|---:|
+| 32 Registers | 9,444 |
+| 16 Registers | 6,887 |
 
-I compared a RISC-V CPU with 32 registers to the same CPU with 16.
+## Key Findings
 
-## Results so far
+- **Sort:** Performance remained unchanged.
+- **ChaCha20:** Execution required 25.9% more cycles with 16 registers.
+- **Hardware:** Reducing the register count resulted in 27% fewer synthesized cells.
 
-| Program | 32 registers | 16 registers | Extra cycles |
-|---|---|---|---|
-| Sort | 7,903 | 7,903 | 0% |
-| ChaCha20 mixing | 9,607 | 12,096 | 25.9% |
+These results suggest that different workloads respond differently to changes in CPU register availability.
 
-The 16-register CPU used 27% fewer cells (6,887 vs. 9,444).
+## Limitations
 
-## Limits
-- Only two programs so far
-- Cell count is not the same as real chip area
+- Only two programs have been tested.
+- Cell count is not equivalent to physical chip area.
+- Results may vary across workloads and hardware implementations.
 
-## Run it
-Needs Icarus Verilog, Yosys, and riscv64-elf-gcc. Then run `bash run.sh`.
+## Running the Experiment
+
+### Requirements
+
+- Icarus Verilog
+- Yosys
+- riscv64-elf-gcc
+
+### Run
+
+```bash
+bash run.sh
+```
 
 ## Credits
-The CPU is PicoRV32 by Claire Xenia Wolf (YosysHQ). Claude helped write the test code and this README.
+
+- **CPU Architecture:** [PicoRV32](https://github.com/YosysHQ/picorv32) by Claire Xenia Wolf (YosysHQ).
+- **AI Assistance:** Claude helped develop the test code and documentation.
+EOF
