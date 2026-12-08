@@ -1,0 +1,6 @@
+sort-rv32i  cycles=7903 answer=00000001
+sort-rv32e  cycles=7903 answer=00000001
+chacha-rv32i  cycles=9607 answer=9fe57b10
+chacha-rv32e  cycles=12096 answer=9fe57b10
+Cells: 9444 (32 registers), 6887 (16 registers)
+Cells: 9444 (32 registers), 6887 (16 registers)
