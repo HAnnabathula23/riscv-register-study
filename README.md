@@ -69,4 +69,3 @@ bash run.sh
 ## Credits
 
 - **CPU Architecture:** [PicoRV32](https://github.com/YosysHQ/picorv32) by Claire Xenia Wolf (YosysHQ).
-- **AI Assistance:** Claude helped develop the test code and documentation, wrote the benchmark programs, and ran the GCC 13.2 tests.
