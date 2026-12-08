@@ -5,29 +5,21 @@ I compared two versions of the same RISC-V CPU: one with 32 registers and anothe
 
 ## Results
 
-| Benchmark | 32 Registers | 16 Registers | Extra Cycles |
-|---|---:|---:|---:|
-| Fibonacci | 1,150 | 1,150 | 0% |
-| CRC32 | 2,600 | 2,600 | 0% |
-| Sort | 7,907 | 7,907 | 0% |
-| XTEA | 4,161 | 4,161 | 0% |
-| Moving Average | 12,561 | 13,052 | +3.9% |
-| SHA-256 | 27,843 | 37,056 | +33.1% |
-| ChaCha20 Mixing | 9,607 | 16,848 | +75.4% |
+Extra cycles on the 16-register CPU, compiled at `-O2`:
 
-Compiled with GCC 13.2 at `-O2`. Every answer was checked against a normal computer, and both CPUs always agreed. Full output is in `results-gcc13.txt`.
+| Benchmark | GCC 13.2 | GCC 16.2 | GCC 13.2, no reordering | GCC 16.2, no reordering |
+|---|---:|---:|---:|---:|
+| Fibonacci | 0% | 0% | 0% | 0% |
+| CRC32 | 0% | 0% | 0% | 0% |
+| Sort | 0% | 0% | 0% | 0% |
+| XTEA | 0% | +0.4% | 0% | +0.4% |
+| Moving Average | +3.9% | +3.9% | +3.9% | +3.9% |
+| SHA-256 | +33.1% | +8.1% | +3.3% | +3.3% |
+| ChaCha20 Mixing | +75.4% | +25.9% | +20.1% | +21.7% |
 
-### The compiler matters a lot
+"No reordering" means `-fno-schedule-insns`, which turns off a step where GCC reorders instructions before picking registers. Both CPUs gave the same answer every time.
 
-ChaCha20 on 16 registers, same code and same CPU:
-
-| Compiler | Extra Cycles vs. 32 Registers |
-|---|---:|
-| GCC 13.2, `-O2` | +75.4% |
-| GCC on my Mac, `-O2` (first run, `results.txt`) | +25.9% |
-| GCC 13.2, `-O2 -fno-schedule-insns` | +20.1% |
-
-That last flag turns off a step where GCC reorders instructions before picking registers. Turning it off also cut SHA-256's slowdown from 33.1% to 3.3%.
+Raw cycle counts: `results-gcc13.txt` (both GCC 13.2 columns), `results-mac.txt` and `results-mac-nosched.txt` (GCC 16.2). `results.txt` is the first two-program run.
 
 ## Hardware Comparison
 
@@ -40,10 +32,17 @@ The 16-register CPU used **27% fewer hardware cells** compared to the original d
 
 ## Key Findings
 
-- **Small programs:** Four of the seven ran at the same speed with half the registers.
-- **Register-heavy programs:** SHA-256 and ChaCha20 slowed down the most. They also made many more trips to memory. ChaCha20 went from 28 loads and stores to 1,011.
-- **Compiler:** With GCC 13.2, instruction reordering caused most of the slowdown in both.
+- **Programs that use few values:** Five of the seven slowed down by less than 4%.
+- **Programs that use many values:** SHA-256 and ChaCha20 slowed down the most. They ran out of registers and made many more trips to memory.
+- **Compiler:** The same code on the same CPU went from 75.4% extra cycles to 25.9% just by changing the GCC version. With reordering off, the two versions nearly agree.
 - **Hardware:** Reducing the register count resulted in 27% fewer synthesized cells.
+
+## Related Work
+
+- The [RISC-V manual](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32e.html) says removing the upper 16 registers saves about 25% of a small core's area. This project measured 27% fewer cells.
+- [Cheng et al. 2022](https://doi.org/10.1007/s11390-022-0910-x) compared 16- and 32-register versions of their RV16 core. They did not report a compiler version or test compiler settings.
+- [Lozano and Schulte 2019](https://doi.org/10.1145/3200920) survey why reordering instructions first can raise register pressure.
+- GCC developers reported that reordering caused heavy spilling on 64-bit RISC-V ([bug 114729](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114729)) and [added a setting for it](https://www.mail-archive.com/gcc-patches@gcc.gnu.org/msg358984.html) in December 2024. That may explain the gap between GCC 13.2 and 16.2, but it has not been tested here yet.
 
 ## Limitations
 
