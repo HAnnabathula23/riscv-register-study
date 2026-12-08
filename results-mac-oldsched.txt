@@ -1,0 +1,14 @@
+fib-rv32i  cycles=1150 loads=10 stores=0 answer=06197ecb
+fib-rv32e  cycles=1150 loads=10 stores=0 answer=06197ecb
+crc32-rv32i  cycles=4040 loads=9 stores=0 answer=cbf43926
+crc32-rv32e  cycles=4040 loads=9 stores=0 answer=cbf43926
+sort-rv32i  cycles=7903 loads=401 stores=179 answer=00000001
+sort-rv32e  cycles=7903 loads=401 stores=179 answer=00000001
+xtea-rv32i  cycles=3789 loads=68 stores=4 answer=3b1cdf65
+xtea-rv32e  cycles=3803 loads=69 stores=5 answer=3b1cdf65
+average-rv32i  cycles=12529 loads=130 stores=129 answer=ab91707e
+average-rv32e  cycles=13020 loads=196 stores=132 answer=ab91707e
+sha256-rv32i  cycles=27801 loads=205 stores=69 answer=49924a5b
+sha256-rv32e  cycles=30204 loads=566 stores=325 answer=49924a5b
+chacha-rv32i  cycles=9607 loads=22 stores=6 answer=9fe57b10
+chacha-rv32e  cycles=16366 loads=657 stores=332 answer=9fe57b10
